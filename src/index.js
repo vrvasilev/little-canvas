@@ -17,29 +17,6 @@ fabric.Object.prototype.set({
     rotatingPointOffset: 22
 })
 
-// optionsGrid = {
-//     distance: 4,
-//     width: 500,
-//     height: 300,
-//     param: {
-//       stroke: '#ebebeb',
-//       strokeWidth: 1,
-//       selectable: false
-//     }
-//  },
-//  gridLen = optionsGrid.width / optionsGrid.distance;
-
-// for (let i = 0; i < gridLen; i++) {
-//   let distance   = i * optionsGrid.distance,
-//       horizontal = new fabric.Line([ distance, 0, distance, optionsGrid.width], optionsGrid.param),
-//       vertical   = new fabric.Line([ 0, distance, optionsGrid.width, distance], optionsGrid.param);
-//       canvas.add(horizontal);
-//       canvas.add(vertical);
-//   if(i%5 === 0){
-//     horizontal.set({stroke: '#cccccc'});
-//     vertical.set({stroke: '#cccccc'});
-//   };
-// };
 
 initAligningGuidelines(canvas)
 initCenteringGuidelines(canvas)
@@ -203,19 +180,6 @@ let changeUploadImage = (e) => {
     };
     reader.readAsDataURL(file);
 };
-
-// document.getElementById('file').addEventListener('change', function (e) {
-//     var file = e.target.files[0];
-//     var reader = new FileReader();
-//     reader.onload = function (f) {
-//       var data = f.target.result;
-//       fabric.Image.fromURL(data, function (img) {
-//         var oImg = img.scale(0.2);
-//         canvas.add(oImg).renderAll();
-//       });
-//     };
-//     reader.readAsDataURL(file);
-//   });
 
 let uploadImage = document.getElementById('file');
 uploadImage.addEventListener('change', changeUploadImage);
