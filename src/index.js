@@ -55,11 +55,14 @@ document.addEventListener('keypress', (e) => {
 
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Backspace' || e.key === 'Delete') {
-        "_objects" in canvas.getActiveObject() ?
-            canvas.getActiveObject()._objects.forEach(element => {
+        const activeObject = canvas.getActiveObject();
+        if (!activeObject) return;
+
+        "_objects" in activeObject ?
+            activeObject._objects.forEach(element => {
                 canvas.remove(element);
             }) :
-            canvas.remove(canvas.getActiveObject());
+            canvas.remove(activeObject);
         canvas.discardActiveObject().renderAll();
     }
 });
