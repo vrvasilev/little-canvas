@@ -20,15 +20,17 @@ npm install
 npm run dev
 ```
 
-Then open `src/index.html` in your browser.
+`dev` runs webpack in watch mode — it will rebuild automatically on every file change.  
+Then open `src/index.html` directly in your browser (no dev server needed).
 
-To build for production:
+## Build
 
 ```bash
 npm run build
 ```
 
-Output will be in `/dist`.
+Bundles the JS into `/dist` using webpack. The `src/index.html` loads the bundled output.  
+Config is in `webpack.config.js` at the project root.
 
 ## Built With
 
