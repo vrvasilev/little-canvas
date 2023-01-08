@@ -1,14 +1,23 @@
+:root {
+    --editor-main-color: #242424;
+    --editor-bg: #F8F8F8;
+    --editor-shadow: 0px 0px 5px rgba(0, 0, 0, 0.11);
+    --editor-radius: 7px;
+    --editor-border: #f0f0f0;
+    --selection-color: #0d99ff;
+}
+
 canvas {
-    border: 1px solid #F8F8F8;
+    border: 1px solid var(--editor-bg);
 }
 
 .little-canvas-container {
     position: relative;
     width: 485px;
     height: 200px;
-    background: #F8F8F8;
-    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.11);
-    border-radius: 7px;
+    background: var(--editor-bg);
+    box-shadow: var(--editor-shadow);
+    border-radius: var(--editor-radius);
     margin-top: 20px;
 }
 
@@ -35,9 +44,9 @@ canvas {
 }
 
 .text-alignment-options div:hover {
-    background: #F8F8F8;
-    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.11);
-    border-radius: 7px;
+    background: var(--editor-bg);
+    box-shadow: var(--editor-shadow);
+    border-radius: var(--editor-radius);
 }
 
 .text-style-options {
@@ -54,9 +63,9 @@ canvas {
 }
 
 .text-style-options div:hover {
-    background: #F8F8F8;
-    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.11);
-    border-radius: 7px;
+    background: var(--editor-bg);
+    box-shadow: var(--editor-shadow);
+    border-radius: var(--editor-radius);
 }
 
 select {
@@ -112,10 +121,10 @@ input[type='file'] {
     line-height: 19px;
     color: var(--editor-main-color);
 
-    background: #F8F8F8;
-    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.11);
-    border: 1px solid #f0f0f0;
-    border-radius: 7px;
+    background: var(--editor-bg);
+    box-shadow: var(--editor-shadow);
+    border: 1px solid var(--editor-border);
+    border-radius: var(--editor-radius);
 
     width: 165px;
     height: 30px;
