@@ -25,8 +25,8 @@ let canvasElement = document.getElementById('canvas');
 let textInput = document.getElementById('text-input');
 
 canvas.wrapperEl.addEventListener('mousewheel', (e) => {
-    var target = canvas.findTarget(e);
-    var delta = e.wheelDelta / 1500;
+    const target = canvas.findTarget(e);
+    const delta = e.wheelDelta / 1500;
 
     if (target) {
         target.scaleX += delta;
@@ -165,10 +165,10 @@ let changeFontSize = (event) => {
 };
 
 let changeUploadImage = (e) => {
-    var file = e.target.files[0];
-    var reader = new FileReader();
+    const file = e.target.files[0];
+    const reader = new FileReader();
     reader.onload = function (f) {
-        var data = f.target.result;
+        const data = f.target.result;
         fabric.Image.fromURL(data, function (img) {
             img.objectCaching = false
             img.padding = 1
