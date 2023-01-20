@@ -86,7 +86,6 @@ let AddText = () => {
         new fabric.IText(textInput.value, {
             left: 10,
             top: 10,
-            // fontFamily: 'Quicksand',
             fill: '#333',
             fontSize: 24,
             objectCaching: false,
@@ -162,7 +161,6 @@ let changeSubScript = () => {
 };
 
 let changeTextFontFamily = (event) => {
-    // document.getElementById("color-text").innerHTML = event.target.value
     canvas.getActiveObject().set('fontFamily', event.target.value);
     canvas.renderAll();
 };
