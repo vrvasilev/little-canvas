@@ -67,6 +67,20 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
+const exportPNG = () => {
+    const link = document.createElement('a');
+    link.download = 'little-canvas-export.png';
+    link.href = canvas.toDataURL({ format: 'png', multiplier: 2 });
+    link.click();
+};
+
+document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.key === 's') {
+        e.preventDefault();
+        exportPNG();
+    }
+});
+
 let AddText = () => {
     canvas.add(
         new fabric.IText(textInput.value, {
