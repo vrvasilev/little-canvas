@@ -7,6 +7,60 @@
     --selection-color: #0d99ff;
 }
 
+@media (prefers-color-scheme: dark) {
+    :root {
+        --editor-main-color: #e0e0e0;
+        --editor-bg: #1e1e1e;
+        --editor-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+        --editor-border: #333333;
+    }
+
+    body {
+        background-color: #121212;
+    }
+
+    canvas {
+        background-color: #222;
+        border-color: var(--editor-border);
+    }
+
+    input,
+    select {
+        background-color: #2a2a2a !important;
+        color: #e0e0e0 !important;
+        border: 1px solid #444 !important;
+    }
+
+    .color {
+        background: #2a2a2a !important;
+    }
+
+    .color-text {
+        color: #e0e0e0 !important;
+    }
+
+    svg path,
+    svg line,
+    svg rect {
+        stroke: #e0e0e0 !important;
+        fill: #e0e0e0 !important;
+    }
+
+    /* Fixed SVG specific styles for alignment icons which use lines */
+    .text-alignment-options svg line,
+    .text-style-options svg path,
+    .text-style-options svg rect {
+        stroke: #e0e0e0 !important;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: var(--editor-bg);
+    transition: background-color 0.3s;
+}
+
 canvas {
     border: 1px solid var(--editor-bg);
 }
