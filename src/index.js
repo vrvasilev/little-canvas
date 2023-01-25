@@ -21,8 +21,57 @@ fabric.Object.prototype.set({
 initAligningGuidelines(canvas)
 initCenteringGuidelines(canvas)
 
+const undoStack = [];
+const redoStack = [];
+let isProcessingUndoRedo = false;
+
+const saveState = () => {
+    if (isProcessingUndoRedo) return;
+    undoStack.push(JSON.stringify(canvas));
+    redoStack.length = 0;
+};
+
+canvas.on('object:added', saveState);
+canvas.on('object:modified', saveState);
+canvas.on('object:removed', saveState);
+
+const undo = () => {
+    if (undoStack.length <= 1) return;
+    isProcessingUndoRedo = true;
+    redoStack.push(undoStack.pop());
+    const lastState = undoStack[undoStack.length - 1];
+    canvas.loadFromJSON(lastState, () => {
+        canvas.renderAll();
+        isProcessingUndoRedo = false;
+    });
+};
+
+const redo = () => {
+    if (redoStack.length === 0) return;
+    isProcessingUndoRedo = true;
+    const state = redoStack.pop();
+    undoStack.push(state);
+    canvas.loadFromJSON(state, () => {
+        canvas.renderAll();
+        isProcessingUndoRedo = false;
+    });
+};
+
+undoStack.push(JSON.stringify(canvas));
+
 let canvasElement = document.getElementById('canvas');
 let textInput = document.getElementById('text-input');
+
+document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        undo();
+    }
+    if (e.ctrlKey && e.key.toLowerCase() === 'u') {
+        e.preventDefault();
+        redo();
+    }
+});
 
 canvas.wrapperEl.addEventListener('mousewheel', (e) => {
     const target = canvas.findTarget(e);
