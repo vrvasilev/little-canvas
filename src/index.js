@@ -25,10 +25,16 @@ const undoStack = [];
 const redoStack = [];
 let isProcessingUndoRedo = false;
 
+const persistState = () => {
+    localStorage.setItem('little_canvas_state', JSON.stringify(canvas));
+};
+
 const saveState = () => {
     if (isProcessingUndoRedo) return;
-    undoStack.push(JSON.stringify(canvas));
+    const json = JSON.stringify(canvas);
+    undoStack.push(json);
     redoStack.length = 0;
+    persistState();
 };
 
 canvas.on('object:added', saveState);
@@ -42,6 +48,7 @@ const undo = () => {
     const lastState = undoStack[undoStack.length - 1];
     canvas.loadFromJSON(lastState, () => {
         canvas.renderAll();
+        persistState();
         isProcessingUndoRedo = false;
     });
 };
@@ -53,11 +60,22 @@ const redo = () => {
     undoStack.push(state);
     canvas.loadFromJSON(state, () => {
         canvas.renderAll();
+        persistState();
         isProcessingUndoRedo = false;
     });
 };
 
-undoStack.push(JSON.stringify(canvas));
+const savedState = localStorage.getItem('little_canvas_state');
+if (savedState) {
+    isProcessingUndoRedo = true;
+    canvas.loadFromJSON(savedState, () => {
+        canvas.renderAll();
+        undoStack.push(savedState);
+        isProcessingUndoRedo = false;
+    });
+} else {
+    undoStack.push(JSON.stringify(canvas));
+}
 
 let canvasElement = document.getElementById('canvas');
 let textInput = document.getElementById('text-input');
