@@ -1,4 +1,4 @@
-var canvas = new fabric.Canvas('canvas', {
+const canvas = new fabric.Canvas('canvas', {
     imageSmoothingEnabled: true,
     selectionBorderColor: '#000000',
     selectionColor: 'transparent',
