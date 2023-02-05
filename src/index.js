@@ -190,13 +190,11 @@ let changeTextAlignJustify = () => {
 };
 
 let changeTextItalic = () => {
-    console.log(canvas.getActiveObject().fontStyle);
     canvas.getActiveObject().set('fontStyle', canvas.getActiveObject().fontStyle == 'italic' ? 'normal' : 'italic');
     canvas.renderAll();
 };
 
 let changeTextBold = () => {
-    console.log(canvas.getActiveObject().fontWeight);
     canvas.getActiveObject().set('fontWeight', canvas.getActiveObject().fontWeight == 'bold' ? 'normal' : 'bold');
     canvas.renderAll();
 };
