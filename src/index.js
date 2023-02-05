@@ -116,7 +116,7 @@ canvas.wrapperEl.addEventListener('mousewheel', (e) => {
 
 document.addEventListener('keypress', (e) => {
     if (e.key === 'Enter' && textInput.value) {
-        AddText();
+        addText();
     }
 });
 
@@ -148,7 +148,7 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-let AddText = () => {
+let addText = () => {
     canvas.add(
         new fabric.IText(textInput.value, {
             left: 10,
@@ -167,7 +167,7 @@ let AddText = () => {
     ).renderAll();
     textInput.value = '';
 };
-window.AddText = AddText;
+window.addText = addText;
 
 let changeTextAlignLeft = () => {
     canvas.getActiveObject().set("textAlign", 'left');
