@@ -81,13 +81,39 @@ let canvasElement = document.getElementById('canvas');
 let textInput = document.getElementById('text-input');
 
 document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey && e.key.toLowerCase() === 'z') {
+    const key = e.key.toLowerCase();
+
+    // Undo / Redo
+    if (e.ctrlKey && key === 'z') {
         e.preventDefault();
         undo();
-    }
-    if (e.ctrlKey && e.key.toLowerCase() === 'u') {
+    } else if (e.ctrlKey && key === 'u') {
         e.preventDefault();
         redo();
+    }
+
+    // Export PNG
+    else if (e.ctrlKey && key === 's') {
+        e.preventDefault();
+        exportPNG();
+    }
+
+    // Delete Object
+    else if (key === 'backspace' || key === 'delete') {
+        const activeObject = canvas.getActiveObject();
+        if (activeObject) {
+            "_objects" in activeObject ?
+                activeObject._objects.forEach(element => {
+                    canvas.remove(element);
+                }) :
+                canvas.remove(activeObject);
+            canvas.discardActiveObject().renderAll();
+        }
+    }
+
+    // Add Text on Enter
+    else if (key === 'enter' && textInput.value) {
+        addText();
     }
 });
 
@@ -114,25 +140,7 @@ canvas.wrapperEl.addEventListener('mousewheel', (e) => {
     }
 });
 
-document.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' && textInput.value) {
-        addText();
-    }
-});
 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Backspace' || e.key === 'Delete') {
-        const activeObject = canvas.getActiveObject();
-        if (!activeObject) return;
-
-        "_objects" in activeObject ?
-            activeObject._objects.forEach(element => {
-                canvas.remove(element);
-            }) :
-            canvas.remove(activeObject);
-        canvas.discardActiveObject().renderAll();
-    }
-});
 
 const exportPNG = () => {
     const link = document.createElement('a');
@@ -140,13 +148,6 @@ const exportPNG = () => {
     link.href = canvas.toDataURL({ format: 'png', multiplier: 2 });
     link.click();
 };
-
-document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey && e.key === 's') {
-        e.preventDefault();
-        exportPNG();
-    }
-});
 
 let addText = () => {
     canvas.add(
