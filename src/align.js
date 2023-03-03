@@ -3,7 +3,7 @@
  * [Bug] Scaled objects sometimes can not be aligned by edges
  *
  */
-function initAligningGuidelines(canvas) {
+export function initAligningGuidelines(canvas) {
 
   const ctx = canvas.getSelectionContext(),
     aligningLineOffset = 5,

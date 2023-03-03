@@ -1,3 +1,9 @@
+import { fabric } from 'fabric';
+import './style.css';
+import './fonts.css';
+import { initAligningGuidelines } from './align.js';
+import { initCenteringGuidelines } from './center.js';
+
 const canvas = new fabric.Canvas('canvas', {
     imageSmoothingEnabled: true,
     selectionBorderColor: '#000000',

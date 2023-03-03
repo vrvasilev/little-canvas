@@ -1,4 +1,4 @@
-function initCenteringGuidelines(canvas) {
+export function initCenteringGuidelines(canvas) {
 
   const canvasWidth = canvas.getWidth(),
     canvasHeight = canvas.getHeight(),
