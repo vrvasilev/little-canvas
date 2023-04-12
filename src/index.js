@@ -253,7 +253,6 @@ let changeUploadImage = (e) => {
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
-        alert('Please upload a valid image file (PNG, JPG, SVG, etc.).');
         return;
     }
 
