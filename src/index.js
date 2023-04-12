@@ -250,6 +250,13 @@ let changeFontSize = (event) => {
 
 let changeUploadImage = (e) => {
     const file = e.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Please upload a valid image file (PNG, JPG, SVG, etc.).');
+        return;
+    }
+
     const reader = new FileReader();
     reader.onload = function (f) {
         const data = f.target.result;
