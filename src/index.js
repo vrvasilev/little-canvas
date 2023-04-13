@@ -87,6 +87,7 @@ let canvasElement = document.getElementById('canvas');
 let textInput = document.getElementById('text-input');
 
 document.addEventListener('keydown', (e) => {
+    if (!e.key) return;
     const key = e.key.toLowerCase();
 
     // Undo / Redo
