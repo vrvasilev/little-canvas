@@ -122,6 +122,42 @@ document.addEventListener('keydown', (e) => {
     else if (key === 'enter' && textInput.value) {
         addText();
     }
+
+    // Copy (Ctrl + C)
+    else if (e.ctrlKey && key === 'c') {
+        const activeObject = canvas.getActiveObject();
+        if (activeObject) {
+            activeObject.clone((cloned) => {
+                window._clipboard = cloned;
+            });
+        }
+    }
+
+    // Paste (Ctrl + V)
+    else if (e.ctrlKey && key === 'v') {
+        if (!window._clipboard) return;
+        window._clipboard.clone((clonedObj) => {
+            canvas.discardActiveObject();
+            clonedObj.set({
+                left: clonedObj.left + 10,
+                top: clonedObj.top + 10,
+                evented: true,
+            });
+            if (clonedObj.type === 'activeSelection') {
+                clonedObj.canvas = canvas;
+                clonedObj.forEachObject((obj) => {
+                    canvas.add(obj);
+                });
+                clonedObj.setCoords();
+            } else {
+                canvas.add(clonedObj);
+            }
+            window._clipboard.top += 10;
+            window._clipboard.left += 10;
+            canvas.setActiveObject(clonedObj);
+            canvas.requestRenderAll();
+        });
+    }
 });
 
 canvas.wrapperEl.addEventListener('mousewheel', (e) => {
