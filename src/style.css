@@ -22,6 +22,7 @@
     canvas {
         background-color: #222;
         border-color: var(--editor-border);
+        border-radius: var(--editor-radius);
     }
 
     input,
@@ -62,13 +63,15 @@ body {
 }
 
 canvas {
-    border: 1px solid var(--editor-bg);
+    border: 1px solid var(--editor-border);
+    border-radius: var(--editor-radius);
+    overflow: hidden;
 }
 
 .little-canvas-container {
     position: relative;
-    width: 485px;
-    height: 200px;
+    width: 500px;
+    height: auto;
     background: var(--editor-bg);
     box-shadow: var(--editor-shadow);
     border-radius: var(--editor-radius);
@@ -263,7 +266,7 @@ input[type='color']::-moz-color-swatch {
     display: flex;
     flex-direction: column;
     gap: 30px;
-    padding-top: 15px;
+    padding: 15px 0px;
 }
 
 .color-text {
