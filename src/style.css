@@ -1,6 +1,6 @@
 :root {
     --editor-main-color: #242424;
-    --editor-bg: #F8F8F8;
+    --editor-bg: #f8f8f8;
     --editor-shadow: 0px 0px 5px rgba(0, 0, 0, 0.11);
     --editor-radius: 7px;
     --editor-border: #f0f0f0;
@@ -88,7 +88,7 @@ canvas {
 
 .text-alignment-options {
     display: flex;
-    gap: 10px
+    gap: 10px;
 }
 
 .text-alignment-options div {
@@ -110,7 +110,7 @@ canvas {
 
 .text-style-options {
     display: flex;
-    gap: 10px
+    gap: 10px;
 }
 
 .text-style-options div {
@@ -140,7 +140,9 @@ select {
     appearance: none;
     border: none;
     padding-left: 7px;
-    background: #F8F8F8 url('data:image/svg+xml;utf8,<svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.92545 8.14021C6.49249 8.81408 5.50751 8.81408 5.07455 8.14021L1.02658 1.83974C0.556226 1.10766 1.08188 0.145143 1.95203 0.145143L10.048 0.145143C10.9181 0.145143 11.4438 1.10766 10.9734 1.83973L6.92545 8.14021Z" fill="%23242424"/></svg>') no-repeat 95% center;
+    background: #f8f8f8
+        url('data:image/svg+xml;utf8,<svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.92545 8.14021C6.49249 8.81408 5.50751 8.81408 5.07455 8.14021L1.02658 1.83974C0.556226 1.10766 1.08188 0.145143 1.95203 0.145143L10.048 0.145143C10.9181 0.145143 11.4438 1.10766 10.9734 1.83973L6.92545 8.14021Z" fill="%23242424"/></svg>')
+        no-repeat 95% center;
     transition: all 0.2s ease-in-out;
     cursor: pointer;
 }
@@ -148,12 +150,14 @@ select {
 .select-font-size {
     width: 63px;
     height: 30px;
-    background: #D9D9D9 url('data:image/svg+xml;utf8,<svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.92545 8.14021C6.49249 8.81408 5.50751 8.81408 5.07455 8.14021L1.02658 1.83974C0.556226 1.10766 1.08188 0.145143 1.95203 0.145143L10.048 0.145143C10.9181 0.145143 11.4438 1.10766 10.9734 1.83973L6.92545 8.14021Z" fill="%23242424"/></svg>') no-repeat 85% center;
+    background: #d9d9d9
+        url('data:image/svg+xml;utf8,<svg width="12" height="9" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.92545 8.14021C6.49249 8.81408 5.50751 8.81408 5.07455 8.14021L1.02658 1.83974C0.556226 1.10766 1.08188 0.145143 1.95203 0.145143L10.048 0.145143C10.9181 0.145143 11.4438 1.10766 10.9734 1.83973L6.92545 8.14021Z" fill="%23242424"/></svg>')
+        no-repeat 85% center;
     border-radius: 7px;
 }
 
 input[type='text'] {
-    background: #F8F8F8;
+    background: #f8f8f8;
     box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.11);
     border: none;
     border-radius: 7px;
@@ -168,7 +172,6 @@ input[type='text']:focus {
 }
 
 input[type='file'] {
-
     width: 0.1px;
     height: 0.1px;
     opacity: 0;
@@ -231,7 +234,7 @@ input[type='color']::-webkit-color-swatch {
     border: none;
 }
 
-input[type="color" i]::-webkit-color-swatch-wrapper {
+input[type='color' i]::-webkit-color-swatch-wrapper {
     padding: 1px !important;
 }
 
@@ -247,7 +250,7 @@ input[type='color']::-moz-color-swatch {
 .color {
     width: 103px;
     height: 30px;
-    background: #F8F8F8;
+    background: #f8f8f8;
     box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.11);
     border-radius: 7px;
     display: flex;

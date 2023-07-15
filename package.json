@@ -1,26 +1,28 @@
 {
-  "name": "little-canvas",
-  "version": "1.0.0",
-  "description": "",
-  "private": true,
-  "scripts": {
-    "build": "webpack --config webpack.config.cjs --mode production",
-    "dev": "webpack --config webpack.config.cjs --watch --mode development",
-    "start": "webpack serve --config webpack.config.cjs --mode development",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "dependencies": {
-    "fabric": "^5.2.1"
-  },
-  "devDependencies": {
-    "css-loader": "^6.11.0",
-    "html-webpack-plugin": "^5.6.6",
-    "style-loader": "^3.3.4",
-    "webpack": "^5.105.4",
-    "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^4.15.2"
-  }
+    "name": "little-canvas",
+    "version": "1.0.0",
+    "description": "",
+    "private": true,
+    "scripts": {
+        "build": "webpack --config webpack.config.cjs --mode production",
+        "dev": "webpack --config webpack.config.cjs --watch --mode development",
+        "start": "webpack serve --config webpack.config.cjs --mode development",
+        "format": "prettier --write .",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "dependencies": {
+        "fabric": "^5.2.1"
+    },
+    "devDependencies": {
+        "css-loader": "^6.11.0",
+        "html-webpack-plugin": "^5.6.6",
+        "prettier": "~3.0.0",
+        "style-loader": "^3.3.4",
+        "webpack": "^5.105.4",
+        "webpack-cli": "^5.1.4",
+        "webpack-dev-server": "^4.15.2"
+    }
 }

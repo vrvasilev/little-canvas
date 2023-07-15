@@ -4,14 +4,14 @@ A lightweight browser-based canvas editor built with Fabric.js. Lets you add tex
 
 ## Features
 
-- Add and edit text (bold, italic, underline, strikethrough, superscript, subscript)
-- Text alignment (left, center, right, justify)
-- Font family and font size selection
-- Text color picker
-- Upload and position images
-- Scroll to scale objects
-- Snap-to-center and alignment guides
-- Keyboard delete to remove selected objects
+-   Add and edit text (bold, italic, underline, strikethrough, superscript, subscript)
+-   Text alignment (left, center, right, justify)
+-   Font family and font size selection
+-   Text color picker
+-   Upload and position images
+-   Scroll to scale objects
+-   Snap-to-center and alignment guides
+-   Keyboard delete to remove selected objects
 
 ## Getting Started
 
@@ -34,8 +34,8 @@ Config is in `webpack.config.js` at the project root.
 
 ## Built With
 
-- [Fabric.js](http://fabricjs.com/) — HTML5 canvas library
-- [Webpack](https://webpack.js.org/) — module bundler
+-   [Fabric.js](http://fabricjs.com/) — HTML5 canvas library
+-   [Webpack](https://webpack.js.org/) — module bundler
 
 ## License
 

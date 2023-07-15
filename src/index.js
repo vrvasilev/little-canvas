@@ -9,7 +9,7 @@ const canvas = new fabric.Canvas('canvas', {
     selectionBorderColor: '#000000',
     selectionColor: 'transparent',
     selectionDashArray: [5, 5],
-    selectionLineWidth: 1
+    selectionLineWidth: 1,
 });
 canvas.setWidth(500);
 canvas.setHeight(300);
@@ -20,12 +20,11 @@ fabric.Object.prototype.set({
     cornerColor: '#0d99ff',
     borderColor: '#0d99ff',
     transparentCorners: false,
-    rotatingPointOffset: 22
-})
+    rotatingPointOffset: 22,
+});
 
-
-initAligningGuidelines(canvas)
-initCenteringGuidelines(canvas)
+initAligningGuidelines(canvas);
+initCenteringGuidelines(canvas);
 
 const undoStack = [];
 const redoStack = [];
@@ -109,11 +108,11 @@ document.addEventListener('keydown', (e) => {
     else if (key === 'backspace' || key === 'delete') {
         const activeObject = canvas.getActiveObject();
         if (activeObject) {
-            "_objects" in activeObject ?
-                activeObject._objects.forEach(element => {
-                    canvas.remove(element);
-                }) :
-                canvas.remove(activeObject);
+            '_objects' in activeObject
+                ? activeObject._objects.forEach((element) => {
+                      canvas.remove(element);
+                  })
+                : canvas.remove(activeObject);
             canvas.discardActiveObject().renderAll();
         }
     }
@@ -183,8 +182,6 @@ canvas.wrapperEl.addEventListener('mousewheel', (e) => {
     }
 });
 
-
-
 const exportPNG = () => {
     const link = document.createElement('a');
     link.download = 'little-canvas-export.png';
@@ -193,79 +190,79 @@ const exportPNG = () => {
 };
 
 let addText = () => {
-    canvas.add(
-        new fabric.IText(textInput.value, {
-            left: 10,
-            top: 10,
-            fill: '#333',
-            fontSize: 24,
-            objectCaching: false,
-            padding: 8,
-            cornerStyle: 'circle',
-            cornerSize: 10,
-            cornerColor: '#0d99ff',
-            borderColor: '#0d99ff',
-            transparentCorners: false,
-            rotatingPointOffset: 22
-        })
-    ).renderAll();
+    canvas
+        .add(
+            new fabric.IText(textInput.value, {
+                left: 10,
+                top: 10,
+                fill: '#333',
+                fontSize: 24,
+                objectCaching: false,
+                padding: 8,
+                cornerStyle: 'circle',
+                cornerSize: 10,
+                cornerColor: '#0d99ff',
+                borderColor: '#0d99ff',
+                transparentCorners: false,
+                rotatingPointOffset: 22,
+            })
+        )
+        .renderAll();
     textInput.value = '';
 };
 window.addText = addText;
 
 let changeTextAlignLeft = () => {
-    canvas.getActiveObject().set("textAlign", 'left');
+    canvas.getActiveObject().set('textAlign', 'left');
     canvas.renderAll();
 };
 
 let changeTextAlignCenter = () => {
-    canvas.getActiveObject().set("textAlign", 'center');
+    canvas.getActiveObject().set('textAlign', 'center');
     canvas.renderAll();
 };
 
 let changeTextAlignRight = () => {
-    canvas.getActiveObject().set("textAlign", 'right');
+    canvas.getActiveObject().set('textAlign', 'right');
     canvas.renderAll();
 };
 
 let changeTextAlignJustify = () => {
-    canvas.getActiveObject().set("textAlign", 'justify');
+    canvas.getActiveObject().set('textAlign', 'justify');
     canvas.renderAll();
 };
 
 let changeTextItalic = () => {
-    canvas.getActiveObject().set('fontStyle', canvas.getActiveObject().fontStyle == 'italic' ? 'normal' : 'italic');
+    canvas
+        .getActiveObject()
+        .set('fontStyle', canvas.getActiveObject().fontStyle == 'italic' ? 'normal' : 'italic');
     canvas.renderAll();
 };
 
 let changeTextBold = () => {
-    canvas.getActiveObject().set('fontWeight', canvas.getActiveObject().fontWeight == 'bold' ? 'normal' : 'bold');
+    canvas
+        .getActiveObject()
+        .set('fontWeight', canvas.getActiveObject().fontWeight == 'bold' ? 'normal' : 'bold');
     canvas.renderAll();
 };
 
 let changeTextUnderline = () => {
-    canvas
-        .getActiveObject()
-        .set('underline', !canvas.getActiveObject().underline);
+    canvas.getActiveObject().set('underline', !canvas.getActiveObject().underline);
     canvas.renderAll();
 };
 
 let changeTextLinethrough = () => {
-    canvas
-        .getActiveObject()
-        .set('linethrough', !canvas.getActiveObject().linethrough);
+    canvas.getActiveObject().set('linethrough', !canvas.getActiveObject().linethrough);
     canvas.renderAll();
 };
 
 let changeSuperScript = () => {
-    canvas
-        .getActiveObject().setSuperscript();
+    canvas.getActiveObject().setSuperscript();
     canvas.renderAll();
 };
 
 let changeSubScript = () => {
-    canvas
-        .getActiveObject().setSubscript();
+    canvas.getActiveObject().setSubscript();
     canvas.renderAll();
 };
 
@@ -275,7 +272,7 @@ let changeTextFontFamily = (event) => {
 };
 
 let changeTextColor = (event) => {
-    document.getElementById("color-text").innerHTML = event.target.value
+    document.getElementById('color-text').innerHTML = event.target.value;
     canvas.getActiveObject().set('fill', event.target.value);
     canvas.renderAll();
 };
@@ -297,14 +294,14 @@ let changeUploadImage = (e) => {
     reader.onload = function (f) {
         const data = f.target.result;
         fabric.Image.fromURL(data, function (img) {
-            img.objectCaching = false
-            img.padding = 1
-            img.cornerStyle = 'circle'
-            img.cornerSize = 10
-            img.cornerColor = '#0d99ff'
-            img.borderColor = '#0d99ff'
-            img.transparentCorners = false
-            img.rotatingPointOffset = 22
+            img.objectCaching = false;
+            img.padding = 1;
+            img.cornerStyle = 'circle';
+            img.cornerSize = 10;
+            img.cornerColor = '#0d99ff';
+            img.borderColor = '#0d99ff';
+            img.transparentCorners = false;
+            img.rotatingPointOffset = 22;
             canvas.add(img).renderAll();
         });
     };
