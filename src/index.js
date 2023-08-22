@@ -110,8 +110,8 @@ document.addEventListener('keydown', (e) => {
         if (activeObject) {
             '_objects' in activeObject
                 ? activeObject._objects.forEach((element) => {
-                      canvas.remove(element);
-                  })
+                    canvas.remove(element);
+                })
                 : canvas.remove(activeObject);
             canvas.discardActiveObject().renderAll();
         }
@@ -156,6 +156,24 @@ document.addEventListener('keydown', (e) => {
             canvas.setActiveObject(clonedObj);
             canvas.requestRenderAll();
         });
+    }
+
+    else if (e.ctrlKey && !e.shiftKey && key === 'g') {
+        e.preventDefault();
+        const activeObject = canvas.getActiveObject();
+        if (activeObject && activeObject.type === 'activeSelection') {
+            activeObject.toGroup();
+            canvas.requestRenderAll();
+        }
+    }
+
+    else if (e.ctrlKey && e.shiftKey && key === 'g') {
+        e.preventDefault();
+        const activeObject = canvas.getActiveObject();
+        if (activeObject && activeObject.type === 'group') {
+            activeObject.toActiveSelection();
+            canvas.requestRenderAll();
+        }
     }
 });
 
