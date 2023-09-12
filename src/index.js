@@ -1,11 +1,11 @@
 import { fabric } from 'fabric';
-import './style.css';
-import './fonts.css';
-import { initAligningGuidelines } from './align.js';
-import { initCenteringGuidelines } from './center.js';
-import { initStateManager } from './state.js';
-import { initToolbarEvents } from './toolbar.js';
-import { initEvents } from './events.js';
+import '@/style.css';
+import '@/fonts.css';
+import { initAligningGuidelines } from '@/align.js';
+import { initCenteringGuidelines } from '@/center.js';
+import { initStateManager } from '@/state.js';
+import { initToolbarEvents } from '@/toolbar.js';
+import { initEvents } from '@/events.js';
 
 const canvas = new fabric.Canvas('canvas', {
     imageSmoothingEnabled: true,

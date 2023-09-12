@@ -20,6 +20,11 @@ module.exports = {
             template: './src/index.html',
         }),
     ],
+    resolve: {
+        alias: {
+            '@': path.resolve(__dirname, 'src'),
+        },
+    },
     module: {
         rules: [
             {
