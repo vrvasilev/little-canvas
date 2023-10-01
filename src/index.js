@@ -3,7 +3,7 @@ import '@/style.css';
 import '@/fonts.css';
 import { initAligningGuidelines } from '@/align.js';
 import { initCenteringGuidelines } from '@/center.js';
-import { initStateManager } from '@/state.js';
+import { CanvasStateManager } from '@/state.js';
 import { initToolbarEvents } from '@/toolbar.js';
 import { initEvents } from '@/events.js';
 
@@ -30,7 +30,9 @@ initAligningGuidelines(canvas);
 initCenteringGuidelines(canvas);
 
 // Initialize modularized logic
-const { undo, redo } = initStateManager(canvas);
+const stateManager = new CanvasStateManager(canvas);
+const undo = () => stateManager.undo();
+const redo = () => stateManager.redo();
 
 const exportPNG = () => {
     const link = document.createElement('a');
