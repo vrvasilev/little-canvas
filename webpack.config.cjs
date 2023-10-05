@@ -1,6 +1,8 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
+const webpack = require('webpack');
+
 module.exports = {
     mode: 'development',
     entry: './src/index.js',
@@ -18,6 +20,10 @@ module.exports = {
     plugins: [
         new HtmlWebpackPlugin({
             template: './src/index.html',
+        }),
+        new webpack.DefinePlugin({
+            'process.env.EXPORT_FORMAT': JSON.stringify(process.env.EXPORT_FORMAT || 'png'),
+            'process.env.EXPORT_SCALE': JSON.stringify(process.env.EXPORT_SCALE || '1'),
         }),
     ],
     resolve: {

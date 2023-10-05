@@ -34,10 +34,20 @@ const stateManager = new CanvasStateManager(canvas);
 const undo = () => stateManager.undo();
 const redo = () => stateManager.redo();
 
-const exportPNG = () => {
+const exportImage = () => {
+    const format = process.env.EXPORT_FORMAT || 'png';
+    const scale = parseInt(process.env.EXPORT_SCALE || '1', 10);
     const link = document.createElement('a');
-    link.download = 'little-canvas-export.png';
-    link.href = canvas.toDataURL({ format: 'png', multiplier: 2 });
+
+    if (format.toLowerCase() === 'svg') {
+        const svgData = canvas.toSVG();
+        const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+        link.href = URL.createObjectURL(blob);
+        link.download = 'little-canvas-export.svg';
+    } else {
+        link.download = `little-canvas-export.${format}`;
+        link.href = canvas.toDataURL({ format: format, multiplier: scale });
+    }
     link.click();
 };
 
@@ -65,5 +75,5 @@ const addText = () => {
 };
 window.addText = addText;
 
-initEvents(canvas, { undo, redo, exportPNG, addText });
+initEvents(canvas, { undo, redo, exportImage, addText });
 initToolbarEvents(canvas, fabric);

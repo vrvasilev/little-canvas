@@ -1,4 +1,4 @@
-export function initEvents(canvas, { undo, redo, exportPNG, addText }) {
+export function initEvents(canvas, { undo, redo, exportImage, addText }) {
     let textInput = document.getElementById('text-input');
 
     document.addEventListener('keydown', (e) => {
@@ -14,10 +14,10 @@ export function initEvents(canvas, { undo, redo, exportPNG, addText }) {
             redo();
         }
 
-        // Export PNG
+        // Export Image
         else if (e.ctrlKey && key === 's') {
             e.preventDefault();
-            exportPNG();
+            exportImage();
         }
 
         // Delete Object
