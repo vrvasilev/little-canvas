@@ -73,7 +73,6 @@ const addText = () => {
         .renderAll();
     textInput.value = '';
 };
-window.addText = addText;
 
 initEvents(canvas, { undo, redo, exportImage, addText });
 initToolbarEvents(canvas, fabric);
