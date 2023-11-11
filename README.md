@@ -13,30 +13,45 @@ A lightweight browser-based canvas editor built with Fabric.js. Lets you add tex
 -   Snap-to-center and alignment guides
 -   Keyboard delete to remove selected objects
 
+## Keyboard Shortcuts
+
+| Shortcut               | Action          |
+| :--------------------- | :-------------- |
+| `Ctrl + Z`             | Undo            |
+| `Ctrl + U`             | Redo            |
+| `Ctrl + C`             | Copy Object     |
+| `Ctrl + V`             | Paste Object    |
+| `Ctrl + G`             | Group Objects   |
+| `Ctrl + Shift + G`     | Ungroup Objects |
+| `Ctrl + S`             | Export Canvas   |
+| `Delete` / `Backspace` | Delete Object   |
+
 ## Getting Started
 
 ```bash
 npm install
-npm run dev
+npm run start
 ```
 
-`dev` runs webpack in watch mode — it will rebuild automatically on every file change.  
-Then open `src/index.html` directly in your browser (no dev server needed).
+This will launch the Webpack Dev Server at `http://localhost:8080`.
 
-## Build
+## Developer Scripts
 
-```bash
-npm run build
-```
+-   `npm run start` - Launches dev server with LiveReload.
+-   `npm run build` - Bundles the application for production to `/dist`.
+-   `npm run test` - Runs headless Unit Tests via Vitest and JSDOM.
+-   `npm run lint` - Runs ESLint.
 
-Bundles the JS into `/dist` using webpack. The `src/index.html` loads the bundled output.  
-Config is in `webpack.config.js` at the project root.
+## Configuration
+
+Canvas exports can be configured via environment variables during compilation:
+
+-   `EXPORT_FORMAT`: Output format (`png`, `jpeg`, `svg`). _Default: `png`_
+-   `EXPORT_SCALE`: Output scale multiplier
 
 ## Built With
 
 -   [Fabric.js](http://fabricjs.com/) — HTML5 canvas library
--   [Webpack](https://webpack.js.org/) — module bundler
-
-## License
-
-MIT
+-   [Webpack 5](https://webpack.js.org/) — Module bundler
+-   [Vitest](https://vitest.dev/) — Next generation testing framework
+-   [Husky](https://typicode.github.io/husky/) — Git hooks
